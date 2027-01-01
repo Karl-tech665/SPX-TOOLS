@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPX Tools — PRIMACY</title>
+<meta name="description" content="Free SPX tools by PRIMACY: sticker maker, QR maker, text logo maker, API tester and bot deploy guide. We Don't Explain, We Deliver.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23000'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23d4af37' font-family='Georgia'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><span class="brand-mark">P</span><span>SPX <b>TOOLS</b><small>PRIMACY</small></span></a>
+  <nav>
+    <a href="#sticker">Sticker</a><a href="#qr">QR</a><a href="#logo">Logo</a>
+    <a href="#api">API Tester</a><a href="#deploy">Deploy Guide</a>
+  </nav>
+  <a class="btn gold small" href="https://bot2.primacyspx.co.ke" target="_blank" rel="noopener">Pair Bot Free</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="floral">╭┄❀ &nbsp;PRIMACY&nbsp; ❀┄╮</div>
+    <h1>SPX <span>TOOLS</span></h1>
+    <p class="slogan">We Don't Explain, We Deliver.</p>
+    <p class="sub">Free tools for WhatsApp bot users and developers. No sign-up.
+      Everything runs in your browser — your images and keys never leave your phone.</p>
+    <div class="hero-btns">
+      <a class="btn gold" href="#sticker">Make a Sticker</a>
+      <a class="btn ghost" href="https://api.primacyspx.co.ke" target="_blank" rel="noopener">SPX API — 1200+ Endpoints Free</a>
+    </div>
+    <div class="cards">
+      <a class="card" href="#sticker"><span>🏷️</span><b>Sticker Maker</b><small>512×512 WhatsApp sticker from any photo</small></a>
+      <a class="card" href="#qr"><span>🔳</span><b>QR Maker</b><small>Link, text or WhatsApp QR in seconds</small></a>
+      <a class="card" href="#logo"><span>✨</span><b>Text Logo</b><small>Gold, neon &amp; floral name logos</small></a>
+      <a class="card" href="#api"><span>🧪</span><b>API Tester</b><small>Test SPX API or any endpoint live</small></a>
+      <a class="card" href="#deploy"><span>🚀</span><b>Deploy Guide</b><small>Pair free or deploy your own bot</small></a>
+    </div>
+  </section>
+
+  <!-- STICKER -->
+  <section class="tool" id="sticker">
+    <h2>🏷️ Sticker Maker</h2>
+    <p>Upload a photo, add text, download a WhatsApp-ready 512×512 sticker.</p>
+    <div class="grid">
+      <div class="panel">
+        <label>Photo <input type="file" id="st-file" accept="image/*"></label>
+        <label>Text on sticker <input type="text" id="st-text" placeholder="e.g. PRIMACY" maxlength="40"></label>
+        <div class="row">
+          <label>Text color <input type="color" id="st-color" value="#ffd700"></label>
+          <label>Background
+            <select id="st-bg">
+              <option value="transparent">Transparent</option>
+              <option value="#000000">Black</option>
+              <option value="#ffffff">White</option>
+              <option value="#d4af37">Gold</option>
+            </select>
+          </label>
+          <label>Fit
+            <select id="st-fit"><option value="cover">Fill (crop)</option><option value="contain">Whole photo</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn gold" id="st-download-webp">Download Sticker (WebP)</button>
+          <button class="btn ghost" id="st-download-png">PNG</button>
+        </div>
+        <p class="hint" id="st-hint">Tip: WebP is the WhatsApp sticker format. Send it to yourself, then save as sticker.</p>
+      </div>
+      <div class="preview"><canvas id="st-canvas" width="512" height="512"></canvas></div>
+    </div>
+  </section>
+
+  <!-- QR -->
+  <section class="tool" id="qr">
+    <h2>🔳 QR Maker</h2>
+    <p>Make a QR code for a link, text, or your WhatsApp number.</p>
+    <div class="grid">
+      <div class="panel">
+        <label>Type
+          <select id="qr-type">
+            <option value="text">Link / Text</option>
+            <option value="whatsapp">WhatsApp chat</option>
+            <option value="wifi">Wi-Fi</option>
+          </select>
+        </label>
+        <label id="qr-main-label">Link or text <input type="text" id="qr-text" value="https://bot2.primacyspx.co.ke"></label>
+        <label id="qr-msg-wrap" hidden>Message (optional) <input type="text" id="qr-msg" placeholder="Hi!"></label>
+        <label id="qr-pass-wrap" hidden>Wi-Fi password <input type="text" id="qr-pass"></label>
+        <div class="row">
+          <label>Color <input type="color" id="qr-color" value="#000000"></label>
+          <label>Background <input type="color" id="qr-bg" value="#ffffff"></label>
+        </div>
+        <button class="btn gold" id="qr-download">Download QR (PNG)</button>
+        <p class="hint">For WhatsApp, enter your number with country code, e.g. 2547XXXXXXXX.</p>
+      </div>
+      <div class="preview"><canvas id="qr-canvas" width="512" height="512"></canvas></div>
+    </div>
+  </section>
+
+  <!-- LOGO -->
+  <section class="tool" id="logo">
+    <h2>✨ Text Logo Maker</h2>
+    <p>Turn your name or brand into a clean logo image for profiles and channels.</p>
+    <div class="grid">
+      <div class="panel">
+        <label>Main text <input type="text" id="lg-text" value="PRIMACY" maxlength="24"></label>
+        <label>Small text <input type="text" id="lg-sub" value="SPX • We Deliver" maxlength="40"></label>
+        <label>Style
+          <select id="lg-style">
+            <option value="gold">Royal Gold</option>
+            <option value="floral">Floral Frame</option>
+            <option value="neon">Neon Glow</option>
+            <option value="chrome">Chrome</option>
+            <option value="fire">Fire</option>
+          </select>
+        </label>
+        <button class="btn gold" id="lg-download">Download Logo (PNG)</button>
+      </div>
+      <div class="preview"><canvas id="lg-canvas" width="1024" height="1024"></canvas></div>
+    </div>
+  </section>
+
+  <!-- API TESTER -->
+  <section class="tool" id="api">
+    <h2>🧪 API Tester</h2>
+    <p>Test SPX API endpoints — or any public API — right here. Your key stays in your browser.</p>
+    <div class="panel wide">
+      <label>Quick SPX endpoint
+        <select id="api-preset">
+          <option value="">— choose or type your own URL —</option>
+          <option value="https://api.primacyspx.co.ke/health">SPX Health</option>
+          <option value="https://api.primacyspx.co.ke/tools/qr?text=PRIMACY">SPX QR Tool</option>
+        </select>
+      </label>
+      <div class="row wrap">
+        <select id="api-method" class="method"><option>GET</option><option>POST</option></select>
+        <input type="url" id="api-url" class="grow" value="https://api.primacyspx.co.ke/health" spellcheck="false">
+        <button class="btn gold" id="api-send">Send</button>
+      </div>
+      <div class="row wrap">
+        <input type="text" id="api-key" class="grow" placeholder="API key (optional, yours only — never shared)" autocomplete="off">
+      </div>
+      <label id="api-body-wrap" hidden>JSON body <textarea id="api-body" rows="4" spellcheck="false">{}</textarea></label>
+      <p class="hint" id="api-meta">Free SPX API key: sign up at <a href="https://api.primacyspx.co.ke" target="_blank" rel="noopener">api.primacyspx.co.ke</a> — 1000 free requests/day.</p>
+      <pre id="api-out" class="out">Response will appear here…</pre>
+    </div>
+  </section>
+
+  <!-- DEPLOY -->
+  <section class="tool" id="deploy">
+    <h2>🚀 Deploy Guide</h2>
+    <p>Two ways to run PRIMACY: pair free in one minute, or deploy your own copy.</p>
+    <div class="grid">
+      <div class="panel">
+        <h3>📱 Pair Free — Bot 2 (Main)</h3>
+        <ol class="steps">
+          <li>Open the pair link below</li>
+          <li>Enter your WhatsApp number with country code</li>
+          <li>Copy the pairing code</li>
+          <li>WhatsApp → <b>Linked Devices</b> → <b>Link with phone number</b></li>
+          <li>Enter the code — ✅ Done, PRIMACY is live</li>
+        </ol>
+        <div class="row wrap">
+          <a class="btn gold" href="https://bot2.primacyspx.co.ke" target="_blank" rel="noopener">Open Pair Site</a>
+          <button class="btn ghost copy" data-copy="https://bot2.primacyspx.co.ke">Copy Link</button>
+        </div>
+        <p class="hint">Backup pair site: <a href="https://bot.primacyspx.co.ke" target="_blank" rel="noopener">bot.primacyspx.co.ke</a></p>
+      </div>
+      <div class="panel">
+        <h3>🛠️ Deploy Your Own</h3>
+        <ol class="steps">
+          <li>Fork / download the repo (button below)</li>
+          <li>Create an app on your host (Railway, Render, Heroku or a panel)</li>
+          <li>Deploy the repo as-is — no variables needed to start</li>
+          <li>Open your app link and pair your number</li>
+          <li>In WhatsApp, send <code>.menu</code> to confirm, <code>.update</code> for new versions</li>
+        </ol>
+        <div class="row wrap">
+          <a class="btn gold" href="https://github.com/Karl-tech665/PRIMACY-SPX-ULTRA" target="_blank" rel="noopener">Get the Bot</a>
+          <button class="btn ghost copy" data-copy="https://github.com/Karl-tech665/PRIMACY-SPX-ULTRA">Copy Repo Link</button>
+        </div>
+        <p class="hint warn">⚠️ Never share your session ID or pairing code with anyone — it is your WhatsApp login.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Join the SPX Channel</h2>
+    <p>Updates, new tools and bot news — first on the channel.</p>
+    <a class="btn gold" href="https://whatsapp.com/channel/0029Vb84TR9IXnltkyhYEC3R" target="_blank" rel="noopener">Follow SPX Channel</a>
+  </section>
+</main>
+
+<footer>
+  <div class="floral">╰┄❀┄❀┄╯</div>
+  <p>SPX Tools by PRIMACY — We Don't Explain, We Deliver.</p>
+  <p class="foot-links">
+    <a href="https://bot2.primacyspx.co.ke" target="_blank" rel="noopener">Pair Bot</a> ·
+    <a href="https://api.primacyspx.co.ke" target="_blank" rel="noopener">SPX API</a> ·
+    <a href="https://github.com/Karl-tech665/PRIMACY-SPX-ULTRA" target="_blank" rel="noopener">GitHub</a>
+  </p>
+  <p class="ver">&gt; PRIMACY v2.1.2</p>
+</footer>
+
+<script src="qr-lib.js"></script>
+<script src="qr-utf8.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
