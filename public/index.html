@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPX Tools — PRIMACY</title>
-<meta name="description" content="Free SPX tools by PRIMACY: sticker maker, QR maker, text logo maker, API tester and bot deploy guide. We Don't Explain, We Deliver.">
+<meta name="description" content="Free SPX tools by PRIMACY: sticker maker, QR maker, text logo maker, API tester, XTag sticker-tag guide and bot deploy guide. We Don't Explain, We Deliver.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23000'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23d4af37' font-family='Georgia'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,7 +13,7 @@
   <a class="brand" href="#top"><span class="brand-mark">P</span><span>SPX <b>TOOLS</b><small>PRIMACY</small></span></a>
   <nav>
     <a href="#sticker">Sticker</a><a href="#qr">QR</a><a href="#logo">Logo</a>
-    <a href="#api">API Tester</a><a href="#deploy">Deploy Guide</a>
+    <a href="#api">API Tester</a><a href="#xtag">XTag</a><a href="#deploy">Deploy Guide</a>
   </nav>
   <a class="btn gold small" href="https://bot2.primacyspx.co.ke" target="_blank" rel="noopener">Pair Bot Free</a>
 </header>
@@ -34,6 +34,7 @@
       <a class="card" href="#qr"><span>🔳</span><b>QR Maker</b><small>Link, text or WhatsApp QR in seconds</small></a>
       <a class="card" href="#logo"><span>✨</span><b>Text Logo</b><small>Gold, neon &amp; floral name logos</small></a>
       <a class="card" href="#api"><span>🧪</span><b>API Tester</b><small>Test SPX API or any endpoint live</small></a>
+      <a class="card" href="#xtag"><span>🏷️</span><b>XTag &amp; Sticker Tag</b><small>Tag everyone — each person sees their own name</small></a>
       <a class="card" href="#deploy"><span>🚀</span><b>Deploy Guide</b><small>Pair free or deploy your own bot</small></a>
     </div>
   </section>
@@ -143,6 +144,73 @@
       <label id="api-body-wrap" hidden>JSON body <textarea id="api-body" rows="4" spellcheck="false">{}</textarea></label>
       <p class="hint" id="api-meta">Free SPX API key: sign up at <a href="https://api.primacyspx.co.ke" target="_blank" rel="noopener">api.primacyspx.co.ke</a> — 1000 free requests/day.</p>
       <pre id="api-out" class="out">Response will appear here…</pre>
+    </div>
+  </section>
+
+  <!-- XTAG -->
+  <section class="tool" id="xtag">
+    <h2>🏷️ XTag &amp; Sticker Tag</h2>
+    <p>Tag everyone in a group without a long member list. Each person sees
+      <b>their own name</b> tagged — not “ALL TAGGED”. Every member can use it,
+      admin or not. Group chats only.</p>
+    <div class="grid">
+      <div class="panel">
+        <h3>⚡ Command Builder</h3>
+        <label>What do you want to do?
+          <select id="xt-type">
+            <option value="xtag">.xtag — tag everyone with a message</option>
+            <option value="sxtag">.sxtag — tag everyone with a sticker</option>
+            <option value="setsxtag">.setsxtag — set a sticker that auto-tags</option>
+            <option value="setsxtag-off">.setsxtag off — remove the set sticker</option>
+          </select>
+        </label>
+        <label id="xt-msg-wrap">Message after the tag (optional)
+          <input type="text" id="xt-msg" placeholder="e.g. meeting at 8pm" maxlength="120">
+        </label>
+        <label>Your name (for the preview)
+          <input type="text" id="xt-name" value="You" maxlength="30">
+        </label>
+        <div class="cmdbox"><code id="xt-cmd">.xtag</code></div>
+        <button class="btn gold copy-cmd" id="xt-copy">Copy Command</button>
+        <p class="hint" id="xt-how">Send it in the group. PRIMACY sends the native
+          tag, so every member is notified and sees their own name.</p>
+      </div>
+      <div class="panel">
+        <h3>👀 How it looks</h3>
+        <div class="chatdemo">
+          <div class="bubble them"><b>PRIMACY</b><span id="xt-preview">@You</span></div>
+          <div class="bubble note">On another member's phone, the same message
+            shows <b>their</b> name instead. Nobody sees a member list.</div>
+        </div>
+        <h3>📌 The three commands</h3>
+        <ol class="steps">
+          <li><code>.xtag</code> or <code>.xtag your message</code> — tag everyone now</li>
+          <li>Reply to any sticker with <code>.sxtag</code> — PRIMACY re-sends
+            that sticker with the tag hidden inside it</li>
+          <li>Reply to a sticker with <code>.setsxtag</code> — set it for this
+            group; after that, sending that sticker auto-tags everyone.
+            <code>.setsxtag off</code> removes it</li>
+        </ol>
+      </div>
+    </div>
+    <div class="panel wide xt-notes">
+      <h3>💡 Good to know</h3>
+      <ul class="steps">
+        <li><b>Not admin?</b> No problem — every member can use
+          <code>.xtag</code>, <code>.sxtag</code> and <code>.setsxtag</code>.</li>
+        <li><b>Forwarding:</b> forwarding a tagged sticker to another group
+          keeps the tag, so it tags there too.</li>
+        <li><b>Saving to your sticker pack</b> keeps only the picture — the tag
+          is attached to the message PRIMACY sends, not inside the image, so a
+          saved sticker sent normally does not tag. Reply with
+          <code>.sxtag</code> to tag with it again.</li>
+        <li>A plain message or sticker on its own cannot tag anyone — the tag
+          must be attached by the bot when it sends the message.</li>
+      </ul>
+      <div class="row wrap">
+        <a class="btn gold" href="https://bot2.primacyspx.co.ke" target="_blank" rel="noopener">Pair PRIMACY Free</a>
+        <button class="btn ghost copy" data-copy="https://bot2.primacyspx.co.ke">Copy Link</button>
+      </div>
     </div>
   </section>
 

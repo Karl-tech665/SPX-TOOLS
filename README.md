@@ -13,6 +13,7 @@ runs in the visitor's browser, so images and API keys never leave their phone.
 - 🔳 **QR Maker** — link, WhatsApp chat or Wi-Fi QR codes
 - ✨ **Text Logo Maker** — Royal Gold, Floral Frame, Neon, Chrome and Fire logos
 - 🧪 **API Tester** — test [SPX API](https://api.primacyspx.co.ke) (1200+ endpoints, free) or any public API
+- 🏷️ **XTag & Sticker Tag** — `.xtag` / `.sxtag` / `.setsxtag` explainer and command builder; tag everyone, each person sees their own name, no admin needed
 - 🚀 **Deploy Guide** — pair PRIMACY free or deploy your own copy
 
 ## Run it

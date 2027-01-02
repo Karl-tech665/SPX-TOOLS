@@ -46,3 +46,13 @@ code{background:#000;border:1px solid var(--line);border-radius:6px;padding:1px 
 .cta{text-align:center;padding:52px 0 8px}.cta p{color:var(--muted)}
 footer{text-align:center;padding:30px 18px 44px;border-top:1px solid var(--line);color:var(--muted)}
 .foot-links a{text-decoration:none}.ver{color:var(--gold);font-weight:700}
+.cmdbox{background:#000;border:1px dashed var(--gold);border-radius:14px;padding:16px;text-align:center}
+.cmdbox code{border:0;background:transparent;font-size:19px;font-weight:800;word-break:break-word}
+.chatdemo{display:flex;flex-direction:column;gap:10px;background:#0b141a;border:1px solid var(--line);border-radius:16px;padding:16px}
+.bubble{max-width:88%;border-radius:12px;padding:10px 13px;line-height:1.45}
+.bubble.them{background:#1f2c34;align-self:flex-start}
+.bubble.them b{display:block;color:var(--gold2);font-size:13px;margin-bottom:3px}
+.bubble.them span{color:#53bdeb;font-weight:700}
+.bubble.note{background:#182229;color:var(--muted);align-self:center;font-size:13.5px;text-align:center}
+.xt-notes{margin-top:18px}
+.xt-notes ul{margin:0}

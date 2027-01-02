@@ -19,7 +19,7 @@ const vm = require('vm');
 
   // 2. Page contains every tool + Karl links, no placeholder text
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
-  for (const needle of ['id="sticker"', 'id="qr"', 'id="logo"', 'id="api"', 'id="deploy"',
+  for (const needle of ['id="sticker"', 'id="qr"', 'id="logo"', 'id="api"', 'id="xtag"', 'id="deploy"', '.xtag', '.sxtag', '.setsxtag', 'their own name',
     'bot2.primacyspx.co.ke', 'api.primacyspx.co.ke', "We Don't Explain, We Deliver",
     'whatsapp.com/channel/0029Vb84TR9IXnltkyhYEC3R']) {
     assert(html.includes(needle), 'index.html missing: ' + needle);
@@ -27,6 +27,7 @@ const vm = require('vm');
   assert(!/lorem|TODO|placeholder\.com/i.test(html), 'no placeholder content');
   const app = fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8');
   new vm.Script(app); // syntax check
+  for (const needle of ['xt-type', 'xt-cmd', 'drawXtag']) assert(app.includes(needle), 'app.js missing: ' + needle);
   console.log('Page wiring ok');
 
   // 3. Server serves health, page, assets; blocks traversal

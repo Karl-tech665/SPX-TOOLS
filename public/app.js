@@ -176,3 +176,30 @@ $('api-send').addEventListener('click', async () => {
       'Common reasons: the API is down, the URL is wrong, or the API blocks browser calls (CORS).\n\n' + e.message;
   }
 });
+
+/* ---------- XTag command builder ---------- */
+const xtHow = {
+  xtag: 'Send it in the group. PRIMACY sends the native tag, so every member is notified and sees their own name.',
+  sxtag: 'Reply to any sticker in the group with this command. PRIMACY re-sends that sticker with the tag hidden inside it.',
+  setsxtag: 'Reply to a sticker with this command to set it for this group. After that, sending that sticker auto-tags everyone.',
+  'setsxtag-off': 'Send this in the group to remove the set sticker. It will stop auto-tagging.',
+};
+function drawXtag() {
+  const type = $('xt-type').value;
+  const msg = $('xt-msg').value.trim();
+  $('xt-msg-wrap').hidden = type !== 'xtag';
+  $('xt-cmd').textContent =
+    type === 'xtag' ? '.xtag' + (msg ? ' ' + msg : '') :
+    type === 'setsxtag-off' ? '.setsxtag off' : '.' + type;
+  $('xt-how').textContent = xtHow[type];
+  const name = $('xt-name').value.trim() || 'You';
+  $('xt-preview').textContent = '@' + name + (type === 'xtag' && msg ? ' ' + msg : '');
+}
+['xt-type', 'xt-msg', 'xt-name'].forEach((id) => $(id).addEventListener('input', drawXtag));
+$('xt-copy').addEventListener('click', async () => {
+  const btn = $('xt-copy');
+  try { await navigator.clipboard.writeText($('xt-cmd').textContent); btn.textContent = 'Copied ✅'; }
+  catch { btn.textContent = $('xt-cmd').textContent; }
+  setTimeout(() => { btn.textContent = 'Copy Command'; }, 2000);
+});
+drawXtag();
